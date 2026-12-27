@@ -69,7 +69,7 @@
 <header>
   <h1>📋 SBM 2027 — Perjalanan Dinas DN &amp; Paket Meeting</h1>
   <p>PMK 54/2026 · KMK 296/2026</p>
-  <span class="badge">Lampiran I &amp; II — Batas Tertinggi</span>
+  <span class="badge"></span>
 </header>
 
 <nav id="nav">
@@ -84,7 +84,7 @@
 <main>
 
 <section id="kalkulator" class="active">
-  <h2>🧮 Simulasi Biaya Perjalanan Dinas (Multi-Pelaksana)</h2>
+  <h2>🧮 Simulasi Biaya Perjalanan Dinas</h2>
   <p>Hitung rincian biaya perjalanan dinas dari Jakarta untuk 1 orang atau rombongan dengan tingkat jabatan berbeda berdasarkan SBM TA 2027.</p>
 
   <div class="form-container">
@@ -93,7 +93,7 @@
       <select id="jenisPerjalanan">
         <option value="biasa">Perjalanan Dinas Luar Kota Biasa</option>
         <option value="diklat">Perjalanan Dinas Diklat</option>
-        <option value="meeting">Perjalanan Dinas Meeting (Fullboard)</option>
+        <option value="meeting">Perjalanan Dinas Paket Meeting </option>
       </select>
     </div>
 
@@ -156,7 +156,7 @@
       <div id="daftarPelaksana" style="display:flex;flex-direction:column;gap:.6rem;"></div>
     </div>
 
-    <button type="button" class="btn-hitung" onclick="hitungBiaya()">🧮 Hitung Rincian Biaya Rombongan</button>
+    <button type="button" class="btn-hitung" onclick="hitungBiaya()">🧮 Hitung Rincian Biaya Keseluruhan</button>
   </div>
 
   <div id="hasil" class="hasil-container" style="display:none;">
@@ -652,7 +652,7 @@
       {value: "Malang", label: "Malang", tiket: {bisnis: 4599000, ekonomi: 2695000}}
     ]},
     "JAWA BARAT": { label: "Kabupaten/Kota Tujuan di Jawa Barat", options: [
-      {value: "Bandung", label: "Bandung (pagu transportasi maks. Rp600.000 PP)", transport: 600000, isPP: true},
+      {value: "Bandung", label: "Bandung", transport: 600000, isPP: true},
       {value: "Kab. Bogor", label: "Kab. Bogor", transport: 270000},
       {value: "Kota Bogor", label: "Kota Bogor", transport: 270000},
       {value: "Kota Depok", label: "Kota Depok", transport: 248000},
@@ -660,7 +660,7 @@
       {value: "Kab. Bekasi", label: "Kab. Bekasi", transport: 256000}
     ]},
     "BANTEN": { label: "Kabupaten/Kota Tujuan di Banten", options: [
-      {value: "Kota Serang", label: "Kota Serang (pagu transportasi maks. Rp600.000 PP)", transport: 600000, isPP: true},
+      {value: "Kota Serang", label: "Kota Serang", transport: 600000, isPP: true},
       {value: "Kota Tangerang", label: "Kota Tangerang", transport: 258000},
       {value: "Kota Tangerang Selatan", label: "Kota Tangerang Selatan", transport: 258000},
       {value: "Kab. Tangerang", label: "Kab. Tangerang", transport: 279000}
