@@ -1,66 +1,97 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SBM 2027 — Simulasi &amp; Tabel Perjalanan Dinas</title>
 <style>
   :root{
-    --primary:#0b3d91; --primary-light:#1e5bc6; --accent:#f5a623;
-    --bg:#f6f8fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    --primary:#0b3d91; --primary-light:#1e5bc6; --accent:#d97706; --accent-soft:#fef3c7;
+    --bg:#f4f6f9; --surface:#ffffff; --surface-alt:#f8fafc; --surface-row:#e8f0fb;
+    --text:#0f172a; --muted:#475569; --border:#cbd5e1; --ring:rgba(30,91,198,.18);
+    --shadow:0 2px 10px rgba(15,23,42,.06); --error-bg:#fef2f2; --error-text:#991b1b;
+    --info-bg:#eff6ff; --badge-bg:rgba(255,255,255,.16);
+  }
+  [data-theme="dark"]{
+    --primary:#3b82f6; --primary-light:#60a5fa; --accent:#f59e0b; --accent-soft:rgba(245,158,11,.14);
+    --bg:#0b1120; --surface:#111827; --surface-alt:#172033; --surface-row:rgba(59,130,246,.16);
+    --text:#e2e8f0; --muted:#94a3b8; --border:#263248; --ring:rgba(96,165,250,.24);
+    --shadow:0 6px 20px rgba(0,0,0,.35); --error-bg:rgba(220,38,38,.16); --error-text:#fca5a5;
+    --info-bg:rgba(59,130,246,.14); --badge-bg:rgba(255,255,255,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-  header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:2rem 1.2rem 1.6rem;text-align:center}
-  header h1{font-size:1.55rem;margin-bottom:.3rem}
-  header p{opacity:.9;font-size:.9rem}
-  .badge{display:inline-block;background:rgba(255,255,255,.18);padding:.2rem .8rem;border-radius:20px;font-size:.75rem;margin-top:.6rem}
-  nav{background:var(--card);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem;padding:.55rem}
-  nav button{background:transparent;border:none;padding:.5rem .85rem;border-radius:8px;cursor:pointer;font-size:.85rem;color:var(--text);font-weight:500;transition:.2s}
-  nav button:hover{background:var(--bg)}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background-color .22s ease,color .22s ease}
+  header{background:linear-gradient(135deg,#092c6b,var(--primary));color:#fff;padding:1.85rem 1.2rem 1.5rem;text-align:center}
+  [data-theme="dark"] header{background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+  header h1{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:.25rem}
+  header p{opacity:.92;font-size:.9rem}
+  .badge{display:inline-block;background:var(--badge-bg);padding:.22rem .8rem;border-radius:999px;font-size:.75rem;margin-top:.6rem;border:1px solid rgba(255,255,255,.22)}
+  .topbar{background:var(--surface);position:sticky;top:0;z-index:50;box-shadow:var(--shadow);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem;padding:.55rem .8rem}
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem}
+  nav button,.theme-toggle{background:transparent;border:1px solid transparent;padding:.48rem .82rem;border-radius:8px;cursor:pointer;font-size:.84rem;color:var(--text);font-weight:600;transition:.18s;font-family:inherit}
+  nav button:hover,.theme-toggle:hover{background:var(--surface-alt);border-color:var(--border)}
   nav button.active{background:var(--primary);color:#fff}
-  main{max-width:1400px;margin:0 auto;padding:1.2rem}
-  section{display:none;animation:fade .3s ease}
+  .theme-toggle{border-color:var(--border);background:var(--surface-alt);display:inline-flex;align-items:center;gap:.35rem}
+  main{max-width:1400px;margin:0 auto;padding:1.25rem}
+  section{display:none;animation:fade .25s ease}
   section.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  h2{color:var(--primary);font-size:1.25rem;margin:.8rem 0 .7rem;padding-bottom:.4rem;border-bottom:3px solid var(--accent);display:inline-block}
-  h3{color:var(--primary);font-size:1.05rem;margin:1.4rem 0 .5rem;padding-bottom:.35rem;border-bottom:2px solid var(--primary-light);display:inline-block}
-  .scroll{overflow-x:auto;margin:.6rem 0 1rem}
-  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:.8rem;min-width:700px}
-  th,td{padding:.5rem .6rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  h2{color:var(--primary);font-size:1.22rem;margin:.5rem 0 .6rem;padding-bottom:.38rem;border-bottom:3px solid var(--accent);display:inline-block}
+  h3{color:var(--primary);font-size:1.05rem;margin:1.35rem 0 .5rem;padding-bottom:.32rem;border-bottom:2px solid var(--primary-light);display:inline-block}
+  .lead{color:var(--muted);font-size:.9rem;margin-bottom:.9rem}
+  .scroll{overflow-x:auto;margin:.6rem 0 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:700px}
+  th,td{padding:.52rem .65rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
   th{background:var(--primary);color:#fff;font-weight:600;font-size:.75rem;position:sticky;top:0}
   tr:last-child td{border-bottom:none}
-  tr:nth-child(even){background:#f9fafb}
-  .note{background:#fff8e6;border-left:4px solid var(--accent);padding:.75rem 1rem;border-radius:6px;margin:.8rem 0;font-size:.82rem;color:#4b5563}
+  tbody tr:nth-child(even){background:var(--surface-alt)}
+  .note{background:var(--accent-soft);border-left:4px solid var(--accent);padding:.75rem 1rem;border-radius:8px;margin:.8rem 0;font-size:.83rem;color:var(--text)}
   .note strong{color:var(--primary)}
-  .src{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:.3rem}
-  footer{text-align:center;padding:1.2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:1.5rem}
-  .selector{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem;background:var(--card);padding:.5rem;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid var(--border)}
-  .selector button{background:var(--bg);border:1px solid var(--border);padding:.6rem 1rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--text);transition:.2s;flex:1;min-width:150px}
-  .selector button:hover{background:#e8eef8;border-color:var(--primary-light)}
-  .selector button.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 8px rgba(11,61,145,.3)}
+  .src{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:.35rem}
+  footer{text-align:center;padding:1.2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:1.75rem}
+  .selector{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0 1rem;background:var(--surface);padding:.5rem;border-radius:10px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .selector button{background:var(--surface-alt);border:1px solid var(--border);padding:.58rem 1rem;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--text);transition:.18s;flex:1;min-width:150px;font-family:inherit}
+  .selector button:hover{border-color:var(--primary-light)}
+  .selector button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
   .meeting-panel{display:none}
-  .meeting-panel.active{display:block;animation:fade .3s ease}
-  .form-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;background:var(--card);padding:1.2rem;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:1rem}
-  .form-group{margin-bottom:0}
-  .form-group label{display:block;font-weight:600;color:var(--primary);margin-bottom:.35rem;font-size:.85rem}
-  .form-group select,.form-group input{width:100%;padding:.6rem .75rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;background:var(--card);color:var(--text);cursor:pointer;font-family:inherit}
-  .form-group select:focus,.form-group input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,61,145,.1)}
-  .btn-hitung{grid-column:1/-1;background:var(--primary);color:#fff;border:none;padding:.75rem 1.5rem;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
-  .btn-hitung:hover{background:var(--primary-light)}
-  .hasil-container{background:var(--card);padding:1.2rem;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-  .info-perjalanan{background:#eef6ff;border-left:4px solid var(--primary-light);padding:.75rem 1rem;border-radius:6px;margin-bottom:1rem;font-size:.88rem;line-height:1.8}
+  .meeting-panel.active{display:block;animation:fade .25s ease}
+  .form-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;background:var(--surface);padding:1.2rem;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1rem}
+  .form-group label{display:block;font-weight:600;color:var(--primary);margin-bottom:.35rem;font-size:.84rem}
+  .form-group select,.form-group input{width:100%;padding:.6rem .75rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;background:var(--surface-alt);color:var(--text);font-family:inherit}
+  .form-group select:focus,.form-group input:focus,.person-row select:focus,.person-jumlah:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+  .btn-hitung{grid-column:1/-1;background:var(--primary);color:#fff;border:none;padding:.78rem 1.5rem;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.18s;font-family:inherit}
+  .btn-hitung:hover{filter:brightness(1.08)}
+  .hasil-container{background:var(--surface);padding:1.2rem;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .info-perjalanan{background:var(--info-bg);border-left:4px solid var(--primary-light);padding:.8rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:.88rem;line-height:1.8}
   .total-box{background:var(--primary);color:#fff;padding:1rem 1.2rem;border-radius:8px;font-size:1.05rem;font-weight:600;text-align:right;margin-top:1rem}
-  .alert-error{background:#fef2f2;border-left:4px solid #dc2626;padding:.75rem 1rem;border-radius:6px;color:#991b1b;font-size:.88rem;margin-bottom:1rem}
-  .pelaksana-row{display:grid;grid-template-columns:minmax(220px,2fr) minmax(110px,1fr) auto;gap:.6rem;align-items:end;background:#f9fafb;padding:.65rem;border:1px solid var(--border);border-radius:8px}
+  .alert-error{background:var(--error-bg);border-left:4px solid #dc2626;padding:.75rem 1rem;border-radius:8px;color:var(--error-text);font-size:.88rem;margin-bottom:1rem}
+  #personsSection{grid-column:1/-1;background:var(--surface-alt);padding:.9rem;border-radius:10px;border:1px solid var(--border)}
+  #personsSection > label{display:block;font-weight:600;color:var(--primary);margin-bottom:.55rem;font-size:.85rem}
+  #personsList{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.7rem}
+  .person-row{display:flex;align-items:center;gap:.55rem;background:var(--surface);padding:.55rem .7rem;border-radius:8px;flex-wrap:wrap;border:1px solid var(--border)}
+  .person-label{font-weight:600;font-size:.84rem;color:var(--primary);min-width:88px}
+  .person-row select{flex:1;min-width:180px;padding:.45rem .6rem;border:1px solid var(--border);border-radius:6px;font-size:.85rem;font-family:inherit;background:var(--surface-alt);color:var(--text)}
+  .person-jumlah{width:76px;padding:.45rem .5rem;border:1px solid var(--border);border-radius:6px;font-size:.85rem;font-family:inherit;background:var(--surface-alt);color:var(--text);text-align:center}
+  .person-unit{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .person-row button{background:var(--error-bg);border:1px solid rgba(220,38,38,.35);color:var(--error-text);padding:.4rem .72rem;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit}
+  .person-row button:disabled{opacity:.4;cursor:not-allowed}
+  .btn-add-person{background:var(--info-bg);border:1px dashed var(--primary-light);color:var(--primary);padding:.55rem 1rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:inherit;width:100%}
+  tr.person-header{background:var(--surface-row) !important}
+  tr.person-header td{border-top:2px solid var(--primary-light);padding-top:.65rem;color:var(--primary)}
+  .pelaksana-cell{font-size:.78rem;line-height:1.4}
+  .jabatan-sub{font-weight:400;color:var(--muted);font-size:.72rem}
+  tr.subtotal-row{background:var(--surface-alt) !important}
+  tr.subtotal-row td{padding:.48rem .65rem;border-top:1px solid var(--border);font-weight:700;color:var(--primary)}
+  tr.grand-total-row td{background:var(--primary);color:#fff;font-weight:700;padding:.75rem .65rem;font-size:.9rem}
   @media(max-width:600px){
-    header h1{font-size:1.25rem}
-    nav button{font-size:.7rem;padding:.35rem .45rem}
+    header h1{font-size:1.22rem}
+    nav button,.theme-toggle{font-size:.74rem;padding:.38rem .55rem}
     h2{font-size:1.05rem}
-    table{font-size:.72rem;min-width:620px}
-    th,td{padding:.35rem .45rem}
-    .selector button{font-size:.76rem;padding:.45rem .6rem;min-width:110px}
-    .pelaksana-row{grid-template-columns:1fr}
+    table{font-size:.73rem;min-width:620px}
+    th,td{padding:.38rem .48rem}
+    .person-row{flex-direction:column;align-items:stretch}
+    .person-row select,.person-jumlah,.person-row button{width:100%;min-width:0}
+    .person-unit{display:none}
   }
 </style>
 </head>
@@ -69,542 +100,186 @@
 <header>
   <h1>📋 SBM 2027 — Perjalanan Dinas DN &amp; Paket Meeting</h1>
   <p>PMK 54/2026 · KMK 296/2026</p>
-  <span class="badge"></span>
+  <span class="badge">Lampiran I &amp; II — Batas Tertinggi</span>
 </header>
 
-<nav id="nav">
-  <button data-tab="kalkulator" class="active">🧮 Simulasi</button>
-  <button data-tab="tiket">✈️ Tiket Pesawat</button>
-  <button data-tab="hotel">🏨 Penginapan</button>
-  <button data-tab="harian">💵 Uang Harian</button>
-  <button data-tab="taksi">🚕 Taksi Bandara</button>
-  <button data-tab="meeting">📋 Paket Meeting</button>
-</nav>
+<div class="topbar">
+  <nav id="nav" aria-label="Navigasi SBM 2027">
+    <button data-tab="kalkulator" class="active">🧮 Simulasi</button>
+    <button data-tab="tiket">✈️ Tiket Pesawat</button>
+    <button data-tab="hotel">🏨 Penginapan</button>
+    <button data-tab="harian">💵 Uang Harian</button>
+    <button data-tab="taksi">🚕 Taksi Bandara</button>
+    <button data-tab="meeting">📋 Paket Meeting</button>
+  </nav>
+  <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti mode terang atau gelap">🌙 Mode Gelap</button>
+</div>
 
 <main>
+  <!-- Konten section sama seperti versi tunggal teroptimasi -->
+  <section id="kalkulator" class="active">
+    <h2>🧮 Simulasi Biaya Perjalanan Dinas</h2>
+    <p class="lead">Hitung rincian biaya perjalanan dinas luar kota dari Jakarta berdasarkan ketentuan SBM TA 2027. Kelompokkan pelaksana dengan jabatan yang sama, isi jumlah orang per kelompok, lalu klik <strong>Hitung Rincian Biaya</strong>.</p>
 
-<section id="kalkulator" class="active">
-  <h2>🧮 Simulasi Biaya Perjalanan Dinas</h2>
-  <p>Hitung rincian biaya perjalanan dinas dari Jakarta untuk 1 orang atau rombongan dengan tingkat jabatan berbeda berdasarkan SBM TA 2027.</p>
-
-  <div class="form-container">
-    <div class="form-group">
-      <label for="jenisPerjalanan">Jenis Perjalanan Dinas</label>
-      <select id="jenisPerjalanan">
-        <option value="biasa">Perjalanan Dinas Luar Kota Biasa</option>
-        <option value="diklat">Perjalanan Dinas Diklat</option>
-        <option value="meeting">Perjalanan Dinas Paket Meeting </option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="provinsiTujuan">Provinsi Tujuan (dari Jakarta)</label>
-      <select id="provinsiTujuan" onchange="updateSubSelector()">
-        <option value="">-- Pilih Provinsi Tujuan --</option>
-        <option value="ACEH">ACEH</option>
-        <option value="SUMATERA UTARA">SUMATERA UTARA</option>
-        <option value="RIAU">RIAU</option>
-        <option value="KEPULAUAN RIAU">KEPULAUAN RIAU</option>
-        <option value="JAMBI">JAMBI</option>
-        <option value="SUMATERA BARAT">SUMATERA BARAT</option>
-        <option value="SUMATERA SELATAN">SUMATERA SELATAN</option>
-        <option value="LAMPUNG">LAMPUNG</option>
-        <option value="BENGKULU">BENGKULU</option>
-        <option value="BANGKA BELITUNG">BANGKA BELITUNG</option>
-        <option value="BANTEN">BANTEN</option>
-        <option value="JAWA BARAT">JAWA BARAT</option>
-        <option value="DKI JAKARTA">DKI JAKARTA</option>
-        <option value="JAWA TENGAH">JAWA TENGAH</option>
-        <option value="DI YOGYAKARTA">DI YOGYAKARTA</option>
-        <option value="JAWA TIMUR">JAWA TIMUR</option>
-        <option value="BALI">BALI</option>
-        <option value="NUSA TENGGARA BARAT">NUSA TENGGARA BARAT</option>
-        <option value="NUSA TENGGARA TIMUR">NUSA TENGGARA TIMUR</option>
-        <option value="KALIMANTAN BARAT">KALIMANTAN BARAT</option>
-        <option value="KALIMANTAN TENGAH">KALIMANTAN TENGAH</option>
-        <option value="KALIMANTAN SELATAN">KALIMANTAN SELATAN</option>
-        <option value="KALIMANTAN TIMUR">KALIMANTAN TIMUR</option>
-        <option value="KALIMANTAN UTARA">KALIMANTAN UTARA</option>
-        <option value="SULAWESI UTARA">SULAWESI UTARA</option>
-        <option value="GORONTALO">GORONTALO</option>
-        <option value="SULAWESI BARAT">SULAWESI BARAT</option>
-        <option value="SULAWESI SELATAN">SULAWESI SELATAN</option>
-        <option value="SULAWESI TENGAH">SULAWESI TENGAH</option>
-        <option value="SULAWESI TENGGARA">SULAWESI TENGGARA</option>
-        <option value="MALUKU">MALUKU</option>
-        <option value="MALUKU UTARA">MALUKU UTARA</option>
-        <option value="PAPUA">PAPUA</option>
-        <option value="PAPUA BARAT">PAPUA BARAT</option>
-      </select>
-    </div>
-
-    <div class="form-group" id="subSelectorGroup" style="display:none;">
-      <label id="subSelectorLabel" for="subTujuan">Kota/Kabupaten Tujuan</label>
-      <select id="subTujuan"></select>
-    </div>
-
-    <div class="form-group">
-      <label for="lamaHari">Lama Perjalanan (hari)</label>
-      <input type="number" id="lamaHari" min="1" value="3">
-    </div>
-
-    <div style="grid-column:1/-1;border-top:1px solid var(--border);padding-top:.9rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
-        <label style="font-weight:600;color:var(--primary);font-size:.9rem;">Daftar Pelaksana &amp; Tingkat Jabatan</label>
-        <button type="button" onclick="tambahPelaksana()" style="background:var(--primary-light);color:#fff;border:none;padding:.45rem .85rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;">+ Tambah Pelaksana</button>
+    <div class="form-container">
+      <div class="form-group">
+        <label for="jenisPerjalanan">Jenis Perjalanan Dinas</label>
+        <select id="jenisPerjalanan">
+          <option value="biasa">Perjalanan Dinas Luar Kota Biasa</option>
+          <option value="diklat">Perjalanan Dinas Diklat</option>
+          <option value="meeting">Perjalanan Dinas Meeting (Fullboard)</option>
+          <option value="meeting-fullday">Perjalanan Dinas Meeting (Fullday)</option>
+          <option value="meeting-halfday">Perjalanan Dinas Meeting (Halfday)</option>
+        </select>
       </div>
-      <div id="daftarPelaksana" style="display:flex;flex-direction:column;gap:.6rem;"></div>
+      <div class="form-group">
+        <label for="provinsiTujuan">Provinsi Tujuan (dari Jakarta)</label>
+        <select id="provinsiTujuan" onchange="updateSubSelector()">
+          <option value="">-- Pilih Provinsi Tujuan --</option>
+          <option value="ACEH">ACEH</option><option value="SUMATERA UTARA">SUMATERA UTARA</option>
+          <option value="RIAU">RIAU</option><option value="KEPULAUAN RIAU">KEPULAUAN RIAU</option>
+          <option value="JAMBI">JAMBI</option><option value="SUMATERA BARAT">SUMATERA BARAT</option>
+          <option value="SUMATERA SELATAN">SUMATERA SELATAN</option><option value="LAMPUNG">LAMPUNG</option>
+          <option value="BENGKULU">BENGKULU</option><option value="BANGKA BELITUNG">BANGKA BELITUNG</option>
+          <option value="BANTEN">BANTEN</option><option value="JAWA BARAT">JAWA BARAT</option>
+          <option value="DKI JAKARTA">DKI JAKARTA</option><option value="JAWA TENGAH">JAWA TENGAH</option>
+          <option value="DI YOGYAKARTA">DI YOGYAKARTA</option><option value="JAWA TIMUR">JAWA TIMUR</option>
+          <option value="BALI">BALI</option><option value="NUSA TENGGARA BARAT">NUSA TENGGARA BARAT</option>
+          <option value="NUSA TENGGARA TIMUR">NUSA TENGGARA TIMUR</option><option value="KALIMANTAN BARAT">KALIMANTAN BARAT</option>
+          <option value="KALIMANTAN TENGAH">KALIMANTAN TENGAH</option><option value="KALIMANTAN SELATAN">KALIMANTAN SELATAN</option>
+          <option value="KALIMANTAN TIMUR">KALIMANTAN TIMUR</option><option value="KALIMANTAN UTARA">KALIMANTAN UTARA</option>
+          <option value="SULAWESI UTARA">SULAWESI UTARA</option><option value="GORONTALO">GORONTALO</option>
+          <option value="SULAWESI BARAT">SULAWESI BARAT</option><option value="SULAWESI SELATAN">SULAWESI SELATAN</option>
+          <option value="SULAWESI TENGAH">SULAWESI TENGAH</option><option value="SULAWESI TENGGARA">SULAWESI TENGGARA</option>
+          <option value="MALUKU">MALUKU</option><option value="MALUKU UTARA">MALUKU UTARA</option>
+          <option value="PAPUA">PAPUA</option><option value="PAPUA BARAT">PAPUA BARAT</option>
+        </select>
+      </div>
+      <div class="form-group" id="subSelectorGroup" style="display:none;">
+        <label id="subSelectorLabel" for="subTujuan">Kota/Kabupaten Tujuan</label>
+        <select id="subTujuan"></select>
+      </div>
+      <div class="form-group">
+        <label for="lamaHari">Lama Perjalanan (hari)</label>
+        <input type="number" id="lamaHari" min="1" value="3">
+      </div>
+      <div id="personsSection">
+        <label>👥 Kelompok Pelaksana Perjalanan Dinas (Jabatan Sama Digabung)</label>
+        <div id="personsList"></div>
+        <button type="button" class="btn-add-person" onclick="addPerson()">+ Tambah Kelompok Jabatan</button>
+      </div>
+      <button type="button" class="btn-hitung" onclick="hitungBiaya()">🧮 Hitung Rincian Biaya</button>
     </div>
 
-    <button type="button" class="btn-hitung" onclick="hitungBiaya()">🧮 Hitung Rincian Biaya Keseluruhan</button>
-  </div>
+    <div id="hasil" class="hasil-container" style="display:none;">
+      <div id="infoPerjalanan" class="info-perjalanan"></div>
+      <h3 style="margin-top:0;">Rincian Biaya Perjalanan Dinas</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Kelompok Pelaksana</th><th>Komponen</th><th>Satuan</th><th>Besaran</th><th>Jumlah</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody id="hasilBody"></tbody>
+        </table>
+      </div>
+      <div id="hasilTotal" class="total-box"></div>
+      <p class="src" style="margin-top:1rem;">Estimasi berdasarkan PMK 54/2026 &amp; KMK 296/2026. Nilai aktual dapat berbeda sesuai kondisi lapangan.</p>
+    </div>
+  </section>
 
-  <div id="hasil" class="hasil-container" style="display:none;">
-    <div id="infoPerjalanan" class="info-perjalanan"></div>
-    <h3 style="margin-top:0;">Rincian Biaya Perjalanan Dinas</h3>
+  <!-- Bagian tabel tetap menggunakan struktur dan data yang sama -->
+  <section id="tiket">
+    <h2>Tiket Pesawat Perjalanan Dinas DN (PP) — Rute dari Jakarta</h2>
+    <p class="lead">Lampiran II angka 6 KMK 296/2026 · Sifat: <strong>dapat dilampaui (at cost)</strong> · Satuan: Pergi-Pulang (PP).</p>
     <div class="scroll">
       <table>
-        <thead>
-          <tr>
-            <th>Jabatan</th>
-            <th>Uraian Biaya</th>
-            <th>Satuan</th>
-            <th>Tarif SBM (Rp)</th>
-            <th>Volume</th>
-            <th>Jumlah Biaya (Rp)</th>
-          </tr>
-        </thead>
-        <tbody id="hasilBody"></tbody>
+        <thead><tr><th>No</th><th>Kota Asal</th><th>Kota Tujuan</th><th>Bisnis (Rp)</th><th>Ekonomi (Rp)</th></tr></thead>
+        <tbody id="tiketBody"></tbody>
       </table>
     </div>
-    <div id="hasilTotal" class="total-box"></div>
-    <p class="src" style="margin-top:1rem;">Estimasi berdasarkan PMK 54/2026 &amp; KMK 296/2026. Nilai aktual dapat berbeda sesuai kondisi lapangan.</p>
-  </div>
-</section>
+    <div class="note"><strong>Catatan:</strong> Tiket DN dibayar riil (at cost) termasuk asuransi, belum termasuk airport tax. Untuk tujuan <strong>BANTEN, JAWA BARAT, dan DKI JAKARTA</strong> tidak tersedia tiket pesawat.</div>
+  </section>
 
-<section id="tiket">
-  <h2>Tiket Pesawat Perjalanan Dinas DN (PP) — Rute dari Jakarta</h2>
-  <p>Lampiran II angka 6 KMK 296/2026 · Sifat: <strong>dapat dilampaui (at cost)</strong> · Satuan: Pergi-Pulang (PP).</p>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>No</th><th>Asal</th><th>Tujuan</th><th>Kelas Bisnis (Rp)</th><th>Kelas Ekonomi (Rp)</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>JAKARTA</td><td>AMBON</td><td>13.285.000</td><td>7.081.000</td></tr>
-        <tr><td>2</td><td>JAKARTA</td><td>BALIKPAPAN</td><td>7.412.000</td><td>3.797.000</td></tr>
-        <tr><td>3</td><td>JAKARTA</td><td>BANDA ACEH</td><td>7.519.000</td><td>4.807.000</td></tr>
-        <tr><td>4</td><td>JAKARTA</td><td>BANDAR LAMPUNG</td><td>2.407.000</td><td>1.583.000</td></tr>
-        <tr><td>5</td><td>JAKARTA</td><td>BANJARMASIN</td><td>5.252.000</td><td>3.205.000</td></tr>
-        <tr><td>6</td><td>JAKARTA</td><td>BATAM</td><td>4.867.000</td><td>3.091.000</td></tr>
-        <tr><td>7</td><td>JAKARTA</td><td>BENGKULU</td><td>4.364.000</td><td>2.770.000</td></tr>
-        <tr><td>8</td><td>JAKARTA</td><td>BIAK</td><td>14.065.000</td><td>8.046.000</td></tr>
-        <tr><td>9</td><td>JAKARTA</td><td>DENPASAR</td><td>5.305.000</td><td>3.262.000</td></tr>
-        <tr><td>10</td><td>JAKARTA</td><td>GORONTALO</td><td>7.231.000</td><td>5.162.000</td></tr>
-        <tr><td>11</td><td>JAKARTA</td><td>JAMBI</td><td>4.065.000</td><td>2.584.000</td></tr>
-        <tr><td>12</td><td>JAKARTA</td><td>JAYAPURA</td><td>14.568.000</td><td>8.767.000</td></tr>
-        <tr><td>13</td><td>JAKARTA</td><td>YOGYAKARTA</td><td>4.107.000</td><td>2.268.000</td></tr>
-        <tr><td>14</td><td>JAKARTA</td><td>KENDARI</td><td>7.658.000</td><td>4.265.000</td></tr>
-        <tr><td>15</td><td>JAKARTA</td><td>KUPANG</td><td>9.413.000</td><td>5.081.000</td></tr>
-        <tr><td>16</td><td>JAKARTA</td><td>MAKASSAR</td><td>7.444.000</td><td>3.829.000</td></tr>
-        <tr><td>17</td><td>JAKARTA</td><td>MALANG</td><td>4.599.000</td><td>2.695.000</td></tr>
-        <tr><td>18</td><td>JAKARTA</td><td>MAMUJU</td><td>7.295.000</td><td>5.208.000</td></tr>
-        <tr><td>19</td><td>JAKARTA</td><td>MANADO</td><td>10.824.000</td><td>5.460.000</td></tr>
-        <tr><td>20</td><td>JAKARTA</td><td>MANOKWARI</td><td>16.226.000</td><td>10.824.000</td></tr>
-        <tr><td>21</td><td>JAKARTA</td><td>MATARAM</td><td>5.316.000</td><td>3.230.000</td></tr>
-        <tr><td>22</td><td>JAKARTA</td><td>MEDAN</td><td>7.252.000</td><td>4.054.000</td></tr>
-        <tr><td>23</td><td>JAKARTA</td><td>PADANG</td><td>5.530.000</td><td>3.159.000</td></tr>
-        <tr><td>24</td><td>JAKARTA</td><td>PALANGKARAYA</td><td>4.984.000</td><td>2.984.000</td></tr>
-        <tr><td>25</td><td>JAKARTA</td><td>PALEMBANG</td><td>3.861.000</td><td>2.268.000</td></tr>
-        <tr><td>26</td><td>JAKARTA</td><td>PALU</td><td>9.348.000</td><td>5.113.000</td></tr>
-        <tr><td>27</td><td>JAKARTA</td><td>PANGKAL PINANG</td><td>3.412.000</td><td>2.139.000</td></tr>
-        <tr><td>28</td><td>JAKARTA</td><td>PEKANBARU</td><td>5.583.000</td><td>3.016.000</td></tr>
-        <tr><td>29</td><td>JAKARTA</td><td>PONTIANAK</td><td>4.353.000</td><td>2.781.000</td></tr>
-        <tr><td>30</td><td>JAKARTA</td><td>SEMARANG</td><td>3.861.000</td><td>2.182.000</td></tr>
-        <tr><td>31</td><td>JAKARTA</td><td>SOLO</td><td>3.861.000</td><td>2.342.000</td></tr>
-        <tr><td>32</td><td>JAKARTA</td><td>SURABAYA</td><td>5.466.000</td><td>2.674.000</td></tr>
-        <tr><td>33</td><td>JAKARTA</td><td>TERNATE</td><td>10.001.000</td><td>6.664.000</td></tr>
-        <tr><td>34</td><td>JAKARTA</td><td>TIMIKA</td><td>13.830.000</td><td>7.902.000</td></tr>
-        <tr><td>35</td><td>JAKARTA</td><td>TANJUNG SELOR</td><td>7.424.000</td><td>4.341.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note">
-    <strong>Catatan:</strong> Tiket DN dibayar riil (at cost) termasuk asuransi, belum termasuk airport tax. Untuk tujuan <strong>BANTEN, JAWA BARAT, dan DKI JAKARTA</strong> tidak tersedia tiket pesawat (perjalanan darat/dalam kota).
-  </div>
-  <p class="src">Sumber: Lampiran II angka 6 KMK 296/2026.</p>
-</section>
-
-<section id="hotel">
-  <h2>Penginapan Perjalanan Dinas Dalam Negeri — 38 Provinsi</h2>
-  <p>Lampiran I angka 27 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Hari (OH).</p>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>No</th><th>Provinsi</th>
-          <th>Pimpinan / Es. I</th>
-          <th>Es. II</th>
-          <th>Es. III / Gol. IV</th>
-          <th>Es. IV / Gol. I-III</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>ACEH</td><td>5.109.000</td><td>3.526.000</td><td>1.578.000</td><td>770.000</td></tr>
-        <tr><td>2</td><td>SUMATERA UTARA</td><td>4.960.000</td><td>2.195.000</td><td>1.188.000</td><td>699.000</td></tr>
-        <tr><td>3</td><td>RIAU</td><td>3.820.000</td><td>3.119.000</td><td>1.650.000</td><td>852.000</td></tr>
-        <tr><td>4</td><td>KEPULAUAN RIAU</td><td>6.177.000</td><td>2.481.000</td><td>1.388.000</td><td>792.000</td></tr>
-        <tr><td>5</td><td>JAMBI</td><td>5.004.000</td><td>4.102.000</td><td>1.252.000</td><td>580.000</td></tr>
-        <tr><td>6</td><td>SUMATERA BARAT</td><td>5.603.000</td><td>3.373.000</td><td>1.353.000</td><td>701.000</td></tr>
-        <tr><td>7</td><td>SUMATERA SELATAN</td><td>6.298.000</td><td>3.134.000</td><td>1.966.000</td><td>861.000</td></tr>
-        <tr><td>8</td><td>LAMPUNG</td><td>4.806.000</td><td>2.663.000</td><td>1.539.000</td><td>621.000</td></tr>
-        <tr><td>9</td><td>BENGKULU</td><td>2.140.000</td><td>1.628.000</td><td>1.546.000</td><td>692.000</td></tr>
-        <tr><td>10</td><td>BANGKA BELITUNG</td><td>4.424.000</td><td>2.838.000</td><td>1.957.000</td><td>724.000</td></tr>
-        <tr><td>11</td><td>BANTEN</td><td>5.725.000</td><td>2.373.000</td><td>1.301.000</td><td>775.000</td></tr>
-        <tr><td>12</td><td>JAWA BARAT</td><td>5.812.000</td><td>2.755.000</td><td>1.366.000</td><td>735.000</td></tr>
-        <tr><td>13</td><td>DKI JAKARTA</td><td>9.331.000</td><td>2.084.000</td><td>1.062.000</td><td>730.000</td></tr>
-        <tr><td>14</td><td>JAWA TENGAH</td><td>6.129.000</td><td>2.138.000</td><td>1.286.000</td><td>810.000</td></tr>
-        <tr><td>15</td><td>DI YOGYAKARTA</td><td>5.100.000</td><td>2.695.000</td><td>1.600.000</td><td>845.000</td></tr>
-        <tr><td>16</td><td>JAWA TIMUR</td><td>4.449.000</td><td>2.007.000</td><td>1.234.000</td><td>814.000</td></tr>
-        <tr><td>17</td><td>BALI</td><td>7.328.000</td><td>2.433.000</td><td>1.754.000</td><td>1.138.000</td></tr>
-        <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>4.682.000</td><td>2.648.000</td><td>1.418.000</td><td>907.000</td></tr>
-        <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>4.013.000</td><td>2.283.000</td><td>1.450.000</td><td>737.000</td></tr>
-        <tr><td>20</td><td>KALIMANTAN BARAT</td><td>2.654.000</td><td>1.923.000</td><td>1.125.000</td><td>576.000</td></tr>
-        <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>4.901.000</td><td>3.391.000</td><td>1.189.000</td><td>706.000</td></tr>
-        <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>4.797.000</td><td>3.316.000</td><td>1.500.000</td><td>746.000</td></tr>
-        <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>4.000.000</td><td>2.342.000</td><td>1.507.000</td><td>804.000</td></tr>
-        <tr><td>24</td><td>KALIMANTAN UTARA</td><td>4.000.000</td><td>2.854.000</td><td>1.507.000</td><td>904.000</td></tr>
-        <tr><td>25</td><td>SULAWESI UTARA</td><td>5.264.000</td><td>2.290.000</td><td>1.270.000</td><td>978.000</td></tr>
-        <tr><td>26</td><td>GORONTALO</td><td>4.168.000</td><td>3.107.000</td><td>1.606.000</td><td>955.000</td></tr>
-        <tr><td>27</td><td>SULAWESI BARAT</td><td>4.076.000</td><td>3.098.000</td><td>1.344.000</td><td>704.000</td></tr>
-        <tr><td>28</td><td>SULAWESI SELATAN</td><td>4.820.000</td><td>1.938.000</td><td>1.423.000</td><td>745.000</td></tr>
-        <tr><td>29</td><td>SULAWESI TENGAH</td><td>2.309.000</td><td>2.166.000</td><td>1.679.000</td><td>951.000</td></tr>
-        <tr><td>30</td><td>SULAWESI TENGGARA</td><td>3.089.000</td><td>2.755.000</td><td>1.297.000</td><td>786.000</td></tr>
-        <tr><td>31</td><td>MALUKU</td><td>3.467.000</td><td>3.240.000</td><td>1.059.000</td><td>667.000</td></tr>
-        <tr><td>32</td><td>MALUKU UTARA</td><td>4.612.000</td><td>3.843.000</td><td>1.160.000</td><td>654.000</td></tr>
-        <tr><td>33</td><td>PAPUA</td><td>3.859.000</td><td>3.318.000</td><td>2.521.000</td><td>1.038.000</td></tr>
-        <tr><td>34</td><td>PAPUA BARAT</td><td>3.872.000</td><td>3.575.000</td><td>2.056.000</td><td>967.000</td></tr>
-        <tr><td>35</td><td>PAPUA BARAT DAYA</td><td>3.872.000</td><td>3.575.000</td><td>2.056.000</td><td>967.000</td></tr>
-        <tr><td>36</td><td>PAPUA TENGAH</td><td>3.859.000</td><td>3.318.000</td><td>2.521.000</td><td>1.038.000</td></tr>
-        <tr><td>37</td><td>PAPUA SELATAN</td><td>5.673.000</td><td>4.877.000</td><td>3.706.000</td><td>1.526.000</td></tr>
-        <tr><td>38</td><td>PAPUA PEGUNUNGAN</td><td>5.711.000</td><td>4.911.000</td><td>3.731.000</td><td>1.536.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="src">Sumber: Lampiran I angka 27 KMK 296/2026.</p>
-</section>
-
-<section id="harian">
-  <h2>Uang Harian Perjalanan Dinas Dalam Negeri — 38 Provinsi</h2>
-  <p>Lampiran I angka 25.1 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Hari (OH).</p>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>No</th><th>Provinsi</th><th>UH Luar Kota</th><th>UH Dalam Kota (&gt;8 Jam)</th><th>UH Diklat</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>ACEH</td><td>Rp360.000</td><td>Rp140.000</td><td>Rp110.000</td></tr>
-        <tr><td>2</td><td>SUMATERA UTARA</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>3</td><td>RIAU</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>4</td><td>KEPULAUAN RIAU</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>5</td><td>JAMBI</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>6</td><td>SUMATERA BARAT</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>7</td><td>SUMATERA SELATAN</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>8</td><td>LAMPUNG</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>9</td><td>BENGKULU</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>10</td><td>BANGKA BELITUNG</td><td>Rp410.000</td><td>Rp160.000</td><td>Rp120.000</td></tr>
-        <tr><td>11</td><td>BANTEN</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>12</td><td>JAWA BARAT</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>13</td><td>DKI JAKARTA</td><td>Rp530.000</td><td>Rp210.000</td><td>Rp160.000</td></tr>
-        <tr><td>14</td><td>JAWA TENGAH</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>15</td><td>DI YOGYAKARTA</td><td>Rp420.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>16</td><td>JAWA TIMUR</td><td>Rp410.000</td><td>Rp160.000</td><td>Rp120.000</td></tr>
-        <tr><td>17</td><td>BALI</td><td>Rp480.000</td><td>Rp190.000</td><td>Rp140.000</td></tr>
-        <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>Rp440.000</td><td>Rp180.000</td><td>Rp130.000</td></tr>
-        <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>20</td><td>KALIMANTAN BARAT</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>Rp360.000</td><td>Rp140.000</td><td>Rp110.000</td></tr>
-        <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>24</td><td>KALIMANTAN UTARA</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>25</td><td>SULAWESI UTARA</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>26</td><td>GORONTALO</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>27</td><td>SULAWESI BARAT</td><td>Rp410.000</td><td>Rp160.000</td><td>Rp120.000</td></tr>
-        <tr><td>28</td><td>SULAWESI SELATAN</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>29</td><td>SULAWESI TENGAH</td><td>Rp370.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>30</td><td>SULAWESI TENGGARA</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>31</td><td>MALUKU</td><td>Rp380.000</td><td>Rp150.000</td><td>Rp110.000</td></tr>
-        <tr><td>32</td><td>MALUKU UTARA</td><td>Rp430.000</td><td>Rp170.000</td><td>Rp130.000</td></tr>
-        <tr><td>33</td><td>PAPUA</td><td>Rp580.000</td><td>Rp230.000</td><td>Rp170.000</td></tr>
-        <tr><td>34</td><td>PAPUA BARAT</td><td>Rp480.000</td><td>Rp190.000</td><td>Rp140.000</td></tr>
-        <tr><td>35</td><td>PAPUA BARAT DAYA</td><td>Rp480.000</td><td>Rp190.000</td><td>Rp140.000</td></tr>
-        <tr><td>36</td><td>PAPUA TENGAH</td><td>Rp580.000</td><td>Rp230.000</td><td>Rp170.000</td></tr>
-        <tr><td>37</td><td>PAPUA SELATAN</td><td>Rp580.000</td><td>Rp230.000</td><td>Rp170.000</td></tr>
-        <tr><td>38</td><td>PAPUA PEGUNUNGAN</td><td>Rp580.000</td><td>Rp230.000</td><td>Rp170.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note">
-    <strong>Ketentuan:</strong> Jika transpor lokal dibayarkan riil, uang harian menjadi 60%. Uang representasi hanya untuk Pejabat Negara, Wamen, Eselon I, dan Eselon II.
-  </div>
-  <p class="src">Sumber: Lampiran I angka 25.1 KMK 296/2026.</p>
-
-  <h3>Uang Representasi Perjalanan Dinas Dalam Negeri</h3>
-  <p>Lampiran I angka 25.2 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Hari (OH).</p>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>No</th><th>Jabatan</th><th>Satuan</th><th>Rep. Luar Kota</th><th>Rep. Dalam Kota (&gt;8 Jam)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>Pejabat Negara / Wakil Menteri</td><td>OH</td><td>Rp250.000</td><td>Rp125.000</td></tr>
-        <tr><td>2</td><td>Pejabat Eselon I</td><td>OH</td><td>Rp200.000</td><td>Rp100.000</td></tr>
-        <tr><td>3</td><td>Pejabat Eselon II</td><td>OH</td><td>Rp150.000</td><td>Rp75.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="src">Sumber: Lampiran I angka 25.2 KMK 296/2026.</p>
-</section>
-
-<section id="taksi">
-  <h2>Transportasi dari dan/atau ke Terminal Bus / Stasiun / Bandara / Pelabuhan</h2>
-  <p>Lampiran I angka 5 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Kali.</p>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>No</th><th>Provinsi</th><th>Satuan</th><th>Tarif Maks. (Rp)</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>ACEH</td><td>Orang/Kali</td><td>123.000</td></tr>
-        <tr><td>2</td><td>SUMATERA UTARA</td><td>Orang/Kali</td><td>278.000</td></tr>
-        <tr><td>3</td><td>RIAU</td><td>Orang/Kali</td><td>99.000</td></tr>
-        <tr><td>4</td><td>KEPULAUAN RIAU</td><td>Orang/Kali</td><td>159.000</td></tr>
-        <tr><td>5</td><td>JAMBI</td><td>Orang/Kali</td><td>133.000</td></tr>
-        <tr><td>6</td><td>SUMATERA BARAT</td><td>Orang/Kali</td><td>171.000</td></tr>
-        <tr><td>7</td><td>SUMATERA SELATAN</td><td>Orang/Kali</td><td>162.000</td></tr>
-        <tr><td>8</td><td>LAMPUNG</td><td>Orang/Kali</td><td>162.000</td></tr>
-        <tr><td>9</td><td>BENGKULU</td><td>Orang/Kali</td><td>106.000</td></tr>
-        <tr><td>10</td><td>BANGKA BELITUNG</td><td>Orang/Kali</td><td>94.000</td></tr>
-        <tr><td>11</td><td>BANTEN</td><td>Orang/Kali</td><td>300.000</td></tr>
-        <tr><td>12</td><td>JAWA BARAT</td><td>Orang/Kali</td><td>180.000</td></tr>
-        <tr><td>13</td><td>DKI JAKARTA</td><td>Orang/Kali</td><td>250.000</td></tr>
-        <tr><td>14</td><td>JAWA TENGAH</td><td>Orang/Kali</td><td>105.000</td></tr>
-        <tr><td>15</td><td>DI YOGYAKARTA</td><td>Orang/Kali</td><td>258.000</td></tr>
-        <tr><td>16</td><td>JAWA TIMUR</td><td>Orang/Kali</td><td>225.000</td></tr>
-        <tr><td>17</td><td>BALI</td><td>Orang/Kali</td><td>219.000</td></tr>
-        <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>Orang/Kali</td><td>224.000</td></tr>
-        <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>Orang/Kali</td><td>105.000</td></tr>
-        <tr><td>20</td><td>KALIMANTAN BARAT</td><td>Orang/Kali</td><td>165.000</td></tr>
-        <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>Orang/Kali</td><td>130.000</td></tr>
-        <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>Orang/Kali</td><td>174.000</td></tr>
-        <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>Orang/Kali</td><td>300.000</td></tr>
-        <tr><td>24</td><td>KALIMANTAN UTARA</td><td>Orang/Kali</td><td>211.000</td></tr>
-        <tr><td>25</td><td>SULAWESI UTARA</td><td>Orang/Kali</td><td>134.000</td></tr>
-        <tr><td>26</td><td>GORONTALO</td><td>Orang/Kali</td><td>256.000</td></tr>
-        <tr><td>27</td><td>SULAWESI BARAT</td><td>Orang/Kali</td><td>283.000</td></tr>
-        <tr><td>28</td><td>SULAWESI SELATAN</td><td>Orang/Kali</td><td>181.000</td></tr>
-        <tr><td>29</td><td>SULAWESI TENGAH</td><td>Orang/Kali</td><td>149.000</td></tr>
-        <tr><td>30</td><td>SULAWESI TENGGARA</td><td>Orang/Kali</td><td>154.000</td></tr>
-        <tr><td>31</td><td>MALUKU</td><td>Orang/Kali</td><td>279.000</td></tr>
-        <tr><td>32</td><td>MALUKU UTARA</td><td>Orang/Kali</td><td>208.000</td></tr>
-        <tr><td>33</td><td>PAPUA</td><td>Orang/Kali</td><td>462.000</td></tr>
-        <tr><td>34</td><td>PAPUA BARAT</td><td>Orang/Kali</td><td>228.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="src">Sumber: Lampiran I angka 5 KMK 296/2026.</p>
-
-  <h3>Transportasi dari DKI Jakarta ke Kabupaten/Kota Sekitar (One Way)</h3>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>No</th><th>Asal</th><th>Kab./Kota Tujuan</th><th>Satuan</th><th>Tarif One-Way (Rp)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>3.1</td><td>JAKARTA</td><td>Kota Bekasi</td><td>Orang/Kali</td><td>256.000</td></tr>
-        <tr><td>3.2</td><td>JAKARTA</td><td>Kab. Bekasi</td><td>Orang/Kali</td><td>256.000</td></tr>
-        <tr><td>3.3</td><td>JAKARTA</td><td>Kab. Bogor</td><td>Orang/Kali</td><td>270.000</td></tr>
-        <tr><td>3.4</td><td>JAKARTA</td><td>Kota Bogor</td><td>Orang/Kali</td><td>270.000</td></tr>
-        <tr><td>3.5</td><td>JAKARTA</td><td>Kota Depok</td><td>Orang/Kali</td><td>248.000</td></tr>
-        <tr><td>3.6</td><td>JAKARTA</td><td>Kota Tangerang</td><td>Orang/Kali</td><td>258.000</td></tr>
-        <tr><td>3.7</td><td>JAKARTA</td><td>Kota Tangerang Selatan</td><td>Orang/Kali</td><td>258.000</td></tr>
-        <tr><td>3.8</td><td>JAKARTA</td><td>Kab. Tangerang</td><td>Orang/Kali</td><td>279.000</td></tr>
-        <tr><td>3.9</td><td>JAKARTA</td><td>Kepulauan Seribu</td><td>Orang/Kali</td><td>386.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="src">Sumber: Lampiran I angka 3 KMK 296/2026.</p>
-
-  <h3>Transportasi Kegiatan Dalam Kabupaten/Kota (PP)</h3>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>No</th><th>Uraian Kegiatan</th><th>Satuan</th><th>Tarif PP (Rp)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>4.1</td><td>Satuan Biaya Transpor Kegiatan Dalam Kabupaten/Kota Pergi Pulang (PP)</td><td>Orang/Kali</td><td>170.000</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="src">Sumber: Lampiran I angka 4 KMK 296/2026.</p>
-</section>
-
-<section id="meeting">
-  <h2>Paket Meeting Perjalanan Dinas DN — 38 Provinsi</h2>
-  <p>Lampiran I angka 29 KMK 296/2026 · Satuan: Orang/Paket (OP) · Sifat: <strong>batas tertinggi</strong>.</p>
-
-  <div class="selector" id="jabatanSelector">
-    <button class="sel-btn active" data-jabatan="es3">👤 Eselon III ke Bawah</button>
-    <button class="sel-btn" data-jabatan="es12">👔 Eselon I / II</button>
-    <button class="sel-btn" data-jabatan="menteri">🎖️ Menteri / Wamen</button>
-  </div>
-
-  <div class="meeting-panel active" id="panel-es3">
+  <section id="hotel">
+    <h2>Penginapan Perjalanan Dinas Dalam Negeri — 38 Provinsi</h2>
+    <p class="lead">Lampiran I angka 27 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Hari (OH).</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>No</th><th>Provinsi</th><th>Halfday / OP</th><th>Fullday / OP</th><th>Fullboard / OP</th></tr></thead>
+        <thead><tr><th>No</th><th>Provinsi</th><th>Pejabat Negara / Wamen / Eselon I</th><th>Pejabat Negara Lainnya / Eselon II</th><th>Eselon III / Gol. IV</th><th>Eselon IV / Gol. III/II/I</th></tr></thead>
+        <tbody id="hotelBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="harian">
+    <h2>Uang Harian &amp; Representasi — 38 Provinsi</h2>
+    <p class="lead">Lampiran I angka 25.1 &amp; 25.2 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong> · Satuan: Orang/Hari (OH).</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>No</th><th>Provinsi</th><th>Luar Kota</th><th>Dalam Kota &gt; 8 Jam</th><th>Diklat</th></tr></thead>
+        <tbody id="harianBody"></tbody>
+      </table>
+    </div>
+    <h3>Uang Representasi</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>No</th><th>Uraian Jabatan</th><th>Satuan</th><th>Luar Kota</th><th>Dalam Kota &gt; 8 Jam</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>ACEH</td><td>338.000</td><td>425.000</td><td>992.000</td></tr>
-          <tr><td>2</td><td>SUMATERA UTARA</td><td>279.000</td><td>462.000</td><td>826.000</td></tr>
-          <tr><td>3</td><td>RIAU</td><td>219.000</td><td>397.000</td><td>888.000</td></tr>
-          <tr><td>4</td><td>KEPULAUAN RIAU</td><td>261.000</td><td>321.000</td><td>807.000</td></tr>
-          <tr><td>5</td><td>JAMBI</td><td>288.000</td><td>393.000</td><td>1.110.000</td></tr>
-          <tr><td>6</td><td>SUMATERA BARAT</td><td>195.000</td><td>252.000</td><td>789.000</td></tr>
-          <tr><td>7</td><td>SUMATERA SELATAN</td><td>290.000</td><td>455.000</td><td>806.000</td></tr>
-          <tr><td>8</td><td>LAMPUNG</td><td>255.000</td><td>336.000</td><td>1.008.000</td></tr>
-          <tr><td>9</td><td>BENGKULU</td><td>290.000</td><td>416.000</td><td>1.067.000</td></tr>
-          <tr><td>10</td><td>BANGKA BELITUNG</td><td>343.000</td><td>440.000</td><td>977.000</td></tr>
-          <tr><td>11</td><td>BANTEN</td><td>368.000</td><td>459.000</td><td>1.051.000</td></tr>
-          <tr><td>12</td><td>JAWA BARAT</td><td>414.000</td><td>498.000</td><td>1.006.000</td></tr>
-          <tr><td>13</td><td>DKI JAKARTA</td><td>361.000</td><td>455.000</td><td>1.197.000</td></tr>
-          <tr><td>14</td><td>JAWA TENGAH</td><td>255.000</td><td>319.000</td><td>770.000</td></tr>
-          <tr><td>15</td><td>DI YOGYAKARTA</td><td>303.000</td><td>407.000</td><td>867.000</td></tr>
-          <tr><td>16</td><td>JAWA TIMUR</td><td>338.000</td><td>408.000</td><td>1.381.000</td></tr>
-          <tr><td>17</td><td>BALI</td><td>388.000</td><td>472.000</td><td>1.419.000</td></tr>
-          <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>397.000</td><td>436.000</td><td>820.000</td></tr>
-          <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>339.000</td><td>498.000</td><td>1.115.000</td></tr>
-          <tr><td>20</td><td>KALIMANTAN BARAT</td><td>300.000</td><td>418.000</td><td>836.000</td></tr>
-          <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>309.000</td><td>391.000</td><td>1.362.000</td></tr>
-          <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>250.000</td><td>366.000</td><td>874.000</td></tr>
-          <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>258.000</td><td>392.000</td><td>963.000</td></tr>
-          <tr><td>24</td><td>KALIMANTAN UTARA</td><td>289.000</td><td>355.000</td><td>936.000</td></tr>
-          <tr><td>25</td><td>SULAWESI UTARA</td><td>269.000</td><td>362.000</td><td>987.000</td></tr>
-          <tr><td>26</td><td>GORONTALO</td><td>241.000</td><td>310.000</td><td>1.299.000</td></tr>
-          <tr><td>27</td><td>SULAWESI BARAT</td><td>269.000</td><td>404.000</td><td>1.116.000</td></tr>
-          <tr><td>28</td><td>SULAWESI SELATAN</td><td>280.000</td><td>397.000</td><td>1.307.000</td></tr>
-          <tr><td>29</td><td>SULAWESI TENGAH</td><td>303.000</td><td>422.000</td><td>1.241.000</td></tr>
-          <tr><td>30</td><td>SULAWESI TENGGARA</td><td>317.000</td><td>395.000</td><td>930.000</td></tr>
-          <tr><td>31</td><td>MALUKU</td><td>295.000</td><td>401.000</td><td>999.000</td></tr>
-          <tr><td>32</td><td>MALUKU UTARA</td><td>295.000</td><td>477.000</td><td>929.000</td></tr>
-          <tr><td>33</td><td>PAPUA</td><td>351.000</td><td>478.000</td><td>1.224.000</td></tr>
-          <tr><td>34</td><td>PAPUA BARAT</td><td>310.000</td><td>421.000</td><td>1.120.000</td></tr>
-          <tr><td>35</td><td>PAPUA BARAT DAYA</td><td>310.000</td><td>421.000</td><td>1.120.000</td></tr>
-          <tr><td>36</td><td>PAPUA TENGAH</td><td>344.000</td><td>478.000</td><td>1.193.000</td></tr>
-          <tr><td>37</td><td>PAPUA SELATAN</td><td>472.000</td><td>703.000</td><td>1.738.000</td></tr>
-          <tr><td>38</td><td>PAPUA PEGUNUNGAN</td><td>472.000</td><td>703.000</td><td>1.738.000</td></tr>
+          <tr><td>1</td><td>Pejabat Negara / Wakil Menteri</td><td>OH</td><td>Rp250.000</td><td>Rp125.000</td></tr>
+          <tr><td>2</td><td>Pejabat Eselon I</td><td>OH</td><td>Rp200.000</td><td>Rp100.000</td></tr>
+          <tr><td>3</td><td>Pejabat Eselon II</td><td>OH</td><td>Rp150.000</td><td>Rp75.000</td></tr>
         </tbody>
       </table>
     </div>
-  </div>
+  </section>
 
-  <div class="meeting-panel" id="panel-es12">
+  <section id="taksi">
+    <h2>Transportasi Bandara / Terminal / Stasiun / Pelabuhan</h2>
+    <p class="lead">Lampiran I angka 3, 4, &amp; 5 KMK 296/2026 · Sifat: <strong>batas tertinggi</strong>.</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>No</th><th>Provinsi</th><th>Halfday / OP</th><th>Fullday / OP</th><th>Fullboard / OP</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>ACEH</td><td>413.000</td><td>575.000</td><td>1.151.000</td></tr>
-          <tr><td>2</td><td>SUMATERA UTARA</td><td>411.000</td><td>511.000</td><td>1.011.000</td></tr>
-          <tr><td>3</td><td>RIAU</td><td>279.000</td><td>432.000</td><td>1.084.000</td></tr>
-          <tr><td>4</td><td>KEPULAUAN RIAU</td><td>431.000</td><td>531.000</td><td>1.170.000</td></tr>
-          <tr><td>5</td><td>JAMBI</td><td>425.000</td><td>525.000</td><td>1.298.000</td></tr>
-          <tr><td>6</td><td>SUMATERA BARAT</td><td>311.000</td><td>432.000</td><td>987.000</td></tr>
-          <tr><td>7</td><td>SUMATERA SELATAN</td><td>391.000</td><td>525.000</td><td>1.050.000</td></tr>
-          <tr><td>8</td><td>LAMPUNG</td><td>421.000</td><td>512.000</td><td>1.098.000</td></tr>
-          <tr><td>9</td><td>BENGKULU</td><td>343.000</td><td>468.000</td><td>1.129.000</td></tr>
-          <tr><td>10</td><td>BANGKA BELITUNG</td><td>481.000</td><td>582.000</td><td>1.128.000</td></tr>
-          <tr><td>11</td><td>BANTEN</td><td>502.000</td><td>632.000</td><td>1.201.000</td></tr>
-          <tr><td>12</td><td>JAWA BARAT</td><td>474.000</td><td>692.000</td><td>1.199.000</td></tr>
-          <tr><td>13</td><td>DKI JAKARTA</td><td>542.000</td><td>667.000</td><td>1.347.000</td></tr>
-          <tr><td>14</td><td>JAWA TENGAH</td><td>318.000</td><td>474.000</td><td>1.063.000</td></tr>
-          <tr><td>15</td><td>DI YOGYAKARTA</td><td>384.000</td><td>507.000</td><td>1.204.000</td></tr>
-          <tr><td>16</td><td>JAWA TIMUR</td><td>413.000</td><td>623.000</td><td>1.784.000</td></tr>
-          <tr><td>17</td><td>BALI</td><td>528.000</td><td>705.000</td><td>1.814.000</td></tr>
-          <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>488.000</td><td>713.000</td><td>1.213.000</td></tr>
-          <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>463.000</td><td>602.000</td><td>1.398.000</td></tr>
-          <tr><td>20</td><td>KALIMANTAN BARAT</td><td>422.000</td><td>547.000</td><td>1.047.000</td></tr>
-          <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>415.000</td><td>609.000</td><td>2.017.000</td></tr>
-          <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>340.000</td><td>475.000</td><td>1.317.000</td></tr>
-          <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>350.000</td><td>478.000</td><td>1.126.000</td></tr>
-          <tr><td>24</td><td>KALIMANTAN UTARA</td><td>403.000</td><td>684.000</td><td>1.732.000</td></tr>
-          <tr><td>25</td><td>SULAWESI UTARA</td><td>450.000</td><td>550.000</td><td>1.134.000</td></tr>
-          <tr><td>26</td><td>GORONTALO</td><td>350.000</td><td>522.000</td><td>2.088.000</td></tr>
-          <tr><td>27</td><td>SULAWESI BARAT</td><td>350.000</td><td>504.000</td><td>1.179.000</td></tr>
-          <tr><td>28</td><td>SULAWESI SELATAN</td><td>363.000</td><td>513.000</td><td>1.574.000</td></tr>
-          <tr><td>29</td><td>SULAWESI TENGAH</td><td>400.000</td><td>582.000</td><td>1.642.000</td></tr>
-          <tr><td>30</td><td>SULAWESI TENGGARA</td><td>478.000</td><td>604.000</td><td>1.171.000</td></tr>
-          <tr><td>31</td><td>MALUKU</td><td>423.000</td><td>568.000</td><td>1.710.000</td></tr>
-          <tr><td>32</td><td>MALUKU UTARA</td><td>523.000</td><td>623.000</td><td>1.214.000</td></tr>
-          <tr><td>33</td><td>PAPUA</td><td>478.000</td><td>706.000</td><td>1.863.000</td></tr>
-          <tr><td>34</td><td>PAPUA BARAT</td><td>463.000</td><td>658.000</td><td>1.875.000</td></tr>
-          <tr><td>35</td><td>PAPUA BARAT DAYA</td><td>463.000</td><td>658.000</td><td>1.875.000</td></tr>
-          <tr><td>36</td><td>PAPUA TENGAH</td><td>442.000</td><td>698.000</td><td>1.863.000</td></tr>
-          <tr><td>37</td><td>PAPUA SELATAN</td><td>650.000</td><td>1.026.000</td><td>2.739.000</td></tr>
-          <tr><td>38</td><td>PAPUA PEGUNUNGAN</td><td>650.000</td><td>1.026.000</td><td>2.739.000</td></tr>
-        </tbody>
+        <thead><tr><th>No</th><th>Provinsi</th><th>Satuan</th><th>Besaran (Rp)</th></tr></thead>
+        <tbody id="taksiBody"></tbody>
       </table>
     </div>
-  </div>
+  </section>
 
-  <div class="meeting-panel" id="panel-menteri">
-    <div class="scroll">
-      <table>
-        <thead><tr><th>No</th><th>Provinsi</th><th>Halfday / OP</th><th>Fullday / OP</th><th>Fullboard / OP</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>ACEH</td><td>485.000</td><td>663.000</td><td>1.871.000</td></tr>
-          <tr><td>2</td><td>SUMATERA UTARA</td><td>451.000</td><td>675.000</td><td>1.350.000</td></tr>
-          <tr><td>3</td><td>RIAU</td><td>319.000</td><td>582.000</td><td>1.229.000</td></tr>
-          <tr><td>4</td><td>KEPULAUAN RIAU</td><td>545.000</td><td>733.000</td><td>1.716.000</td></tr>
-          <tr><td>5</td><td>JAMBI</td><td>509.000</td><td>595.000</td><td>1.538.000</td></tr>
-          <tr><td>6</td><td>SUMATERA BARAT</td><td>351.000</td><td>502.000</td><td>1.492.000</td></tr>
-          <tr><td>7</td><td>SUMATERA SELATAN</td><td>541.000</td><td>776.000</td><td>1.511.000</td></tr>
-          <tr><td>8</td><td>LAMPUNG</td><td>452.000</td><td>599.000</td><td>1.284.000</td></tr>
-          <tr><td>9</td><td>BENGKULU</td><td>383.000</td><td>538.000</td><td>1.262.000</td></tr>
-          <tr><td>10</td><td>BANGKA BELITUNG</td><td>594.000</td><td>714.000</td><td>1.747.000</td></tr>
-          <tr><td>11</td><td>BANTEN</td><td>785.000</td><td>972.000</td><td>1.875.000</td></tr>
-          <tr><td>12</td><td>JAWA BARAT</td><td>607.000</td><td>799.000</td><td>1.914.000</td></tr>
-          <tr><td>13</td><td>DKI JAKARTA</td><td>814.000</td><td>993.000</td><td>2.257.000</td></tr>
-          <tr><td>14</td><td>JAWA TENGAH</td><td>494.000</td><td>738.000</td><td>1.687.000</td></tr>
-          <tr><td>15</td><td>DI YOGYAKARTA</td><td>491.000</td><td>623.000</td><td>1.523.000</td></tr>
-          <tr><td>16</td><td>JAWA TIMUR</td><td>512.000</td><td>767.000</td><td>2.332.000</td></tr>
-          <tr><td>17</td><td>BALI</td><td>789.000</td><td>971.000</td><td>2.700.000</td></tr>
-          <tr><td>18</td><td>NUSA TENGGARA BARAT</td><td>539.000</td><td>800.000</td><td>1.512.000</td></tr>
-          <tr><td>19</td><td>NUSA TENGGARA TIMUR</td><td>743.000</td><td>1.046.000</td><td>2.328.000</td></tr>
-          <tr><td>20</td><td>KALIMANTAN BARAT</td><td>462.000</td><td>617.000</td><td>1.247.000</td></tr>
-          <tr><td>21</td><td>KALIMANTAN TENGAH</td><td>455.000</td><td>679.000</td><td>2.239.000</td></tr>
-          <tr><td>22</td><td>KALIMANTAN SELATAN</td><td>380.000</td><td>545.000</td><td>1.341.000</td></tr>
-          <tr><td>23</td><td>KALIMANTAN TIMUR</td><td>423.000</td><td>750.000</td><td>1.338.000</td></tr>
-          <tr><td>24</td><td>KALIMANTAN UTARA</td><td>417.000</td><td>723.000</td><td>1.764.000</td></tr>
-          <tr><td>25</td><td>SULAWESI UTARA</td><td>490.000</td><td>620.000</td><td>1.250.000</td></tr>
-          <tr><td>26</td><td>GORONTALO</td><td>390.000</td><td>562.000</td><td>2.297.000</td></tr>
-          <tr><td>27</td><td>SULAWESI BARAT</td><td>390.000</td><td>574.000</td><td>1.301.000</td></tr>
-          <tr><td>28</td><td>SULAWESI SELATAN</td><td>403.000</td><td>583.000</td><td>2.218.000</td></tr>
-          <tr><td>29</td><td>SULAWESI TENGAH</td><td>440.000</td><td>652.000</td><td>1.672.000</td></tr>
-          <tr><td>30</td><td>SULAWESI TENGGARA</td><td>510.000</td><td>664.000</td><td>1.335.000</td></tr>
-          <tr><td>31</td><td>MALUKU</td><td>463.000</td><td>638.000</td><td>1.881.000</td></tr>
-          <tr><td>32</td><td>MALUKU UTARA</td><td>575.000</td><td>693.000</td><td>1.220.000</td></tr>
-          <tr><td>33</td><td>PAPUA</td><td>482.000</td><td>768.000</td><td>2.063.000</td></tr>
-          <tr><td>34</td><td>PAPUA BARAT</td><td>503.000</td><td>728.000</td><td>1.952.000</td></tr>
-          <tr><td>35</td><td>PAPUA BARAT DAYA</td><td>503.000</td><td>728.000</td><td>1.952.000</td></tr>
-          <tr><td>36</td><td>PAPUA TENGAH</td><td>482.000</td><td>768.000</td><td>2.063.000</td></tr>
-          <tr><td>37</td><td>PAPUA SELATAN</td><td>709.000</td><td>1.129.000</td><td>3.033.000</td></tr>
-          <tr><td>38</td><td>PAPUA PEGUNUNGAN</td><td>739.000</td><td>1.070.000</td><td>2.869.000</td></tr>
-        </tbody>
-      </table>
+  <section id="meeting">
+    <h2>Paket Meeting Perjalanan Dinas DN — 38 Provinsi</h2>
+    <p class="lead">Lampiran I angka 29 KMK 296/2026 · Satuan: Orang/Paket (OP) · Sifat: <strong>batas tertinggi</strong>.</p>
+    <div class="selector" id="jabatanSelector">
+      <button type="button" class="sel-btn active" data-jabatan="es3">👤 Eselon III ke Bawah</button>
+      <button type="button" class="sel-btn" data-jabatan="es12">👔 Eselon I / II</button>
+      <button type="button" class="sel-btn" data-jabatan="menteri">🎖️ Menteri / Wamen</button>
     </div>
-  </div>
-</section>
-
+    <div class="meeting-panel active" id="panel-es3"><div class="scroll"><table><thead><tr><th>No</th><th>Provinsi</th><th>Halfday (OP)</th><th>Fullday (OP)</th><th>Fullboard (OP)</th></tr></thead><tbody id="meeting-es3"></tbody></table></div></div>
+    <div class="meeting-panel" id="panel-es12"><div class="scroll"><table><thead><tr><th>No</th><th>Provinsi</th><th>Halfday (OP)</th><th>Fullday (OP)</th><th>Fullboard (OP)</th></tr></thead><tbody id="meeting-es12"></tbody></table></div></div>
+    <div class="meeting-panel" id="panel-menteri"><div class="scroll"><table><thead><tr><th>No</th><th>Provinsi</th><th>Halfday (OP)</th><th>Fullday (OP)</th><th>Fullboard (OP)</th></tr></thead><tbody id="meeting-menteri"></tbody></table></div></div>
+  </section>
 </main>
 
-<footer>
-  Tabel SBM TA 2027 — Data bersifat informatif. Rujukan hukum resmi: PMK 54/2026 &amp; KMK 296/2026.
-</footer>
+<footer>Tabel SBM TA 2027 — Data bersifat informatif. Rujukan hukum resmi: PMK 54/2026 &amp; KMK 296/2026.</footer>
 
 <script>
+  const THEME_KEY = 'sbm2027_theme';
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    htmlEl.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+
+  const savedTheme = (() => {
+    try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+  })();
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => {
+    applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
   const dataProvinsi = {
     "ACEH": { tiket: {kota: "Banda Aceh", bisnis: 7519000, ekonomi: 4807000}, taksi: 123000, penginapan: {es1: 5109000, es2: 3526000, es3: 1578000, es4: 770000}, uangHarian: {luarKota: 360000, dalamKota: 140000, diklat: 110000}, meeting: {menteri: {halfday: 485000, fullday: 663000, fullboard: 1871000}, es12: {halfday: 413000, fullday: 575000, fullboard: 1151000}, es3: {halfday: 338000, fullday: 425000, fullboard: 992000}} },
     "SUMATERA UTARA": { tiket: {kota: "Medan", bisnis: 7252000, ekonomi: 4054000}, taksi: 278000, penginapan: {es1: 4960000, es2: 2195000, es3: 1188000, es4: 699000}, uangHarian: {luarKota: 370000, dalamKota: 150000, diklat: 110000}, meeting: {menteri: {halfday: 451000, fullday: 675000, fullboard: 1350000}, es12: {halfday: 411000, fullday: 511000, fullboard: 1011000}, es3: {halfday: 279000, fullday: 462000, fullboard: 826000}} },
@@ -652,15 +327,13 @@
       {value: "Malang", label: "Malang", tiket: {bisnis: 4599000, ekonomi: 2695000}}
     ]},
     "JAWA BARAT": { label: "Kabupaten/Kota Tujuan di Jawa Barat", options: [
-      {value: "Bandung", label: "Bandung", transport: 600000, isPP: true},
-      {value: "Kab. Bogor", label: "Kab. Bogor", transport: 270000},
-      {value: "Kota Bogor", label: "Kota Bogor", transport: 270000},
-      {value: "Kota Depok", label: "Kota Depok", transport: 248000},
-      {value: "Kota Bekasi", label: "Kota Bekasi", transport: 256000},
+      {value: "Bandung", label: "Bandung (pagu transportasi maks. Rp600.000 PP)", transport: 600000, isPP: true},
+      {value: "Kab. Bogor", label: "Kab. Bogor", transport: 270000}, {value: "Kota Bogor", label: "Kota Bogor", transport: 270000},
+      {value: "Kota Depok", label: "Kota Depok", transport: 248000}, {value: "Kota Bekasi", label: "Kota Bekasi", transport: 256000},
       {value: "Kab. Bekasi", label: "Kab. Bekasi", transport: 256000}
     ]},
     "BANTEN": { label: "Kabupaten/Kota Tujuan di Banten", options: [
-      {value: "Kota Serang", label: "Kota Serang", transport: 600000, isPP: true},
+      {value: "Kota Serang", label: "Kota Serang (pagu transportasi maks. Rp600.000 PP)", transport: 600000, isPP: true},
       {value: "Kota Tangerang", label: "Kota Tangerang", transport: 258000},
       {value: "Kota Tangerang Selatan", label: "Kota Tangerang Selatan", transport: 258000},
       {value: "Kab. Tangerang", label: "Kab. Tangerang", transport: 279000}
@@ -672,102 +345,145 @@
   };
 
   const TAKSI_JAKARTA = 250000;
-  const OPSI_JABATAN = [
-    { value: "es4", label: "Pejabat Eselon IV / Golongan I-III", singkat: "Es. IV / Gol. I-III" },
-    { value: "es3", label: "Pejabat Eselon III / Golongan IV", singkat: "Es. III / Gol. IV" },
-    { value: "es2", label: "Pejabat Eselon II", singkat: "Es. II" },
-    { value: "es1", label: "Pejabat Eselon I / Fungsional Utama", singkat: "Es. I / Utama" },
-    { value: "menteri", label: "Menteri / Wakil Menteri", singkat: "Menteri / Wamen" }
-  ];
+  const jabatanOptions = `
+    <option value="es4">Pejabat Eselon IV / Golongan I-III</option>
+    <option value="es3">Pejabat Eselon III / Golongan IV</option>
+    <option value="es2">Pejabat Eselon II</option>
+    <option value="es1">Pejabat Eselon I / Fungsional Utama</option>
+    <option value="menteri">Menteri / Wakil Menteri</option>
+  `;
+  const jabatanShort = { es4: 'Eselon IV / Gol. I-III', es3: 'Eselon III / Gol. IV', es2: 'Eselon II', es1: 'Eselon I / Fungsional Utama', menteri: 'Menteri / Wamen' };
+  const formatRupiah = n => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-  function formatRupiah(num) {
-    return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  function populateTables() {
+    const provEntries = Object.entries(dataProvinsi);
+    document.getElementById('tiketBody').innerHTML = provEntries.filter(([, d]) => d.tiket).map(([, d], i) =>
+      `<tr><td>${i+1}</td><td>JAKARTA</td><td>${d.tiket.kota.toUpperCase()}</td><td>${formatRupiah(d.tiket.bisnis)}</td><td>${formatRupiah(d.tiket.ekonomi)}</td></tr>`
+    ).join('');
+    document.getElementById('hotelBody').innerHTML = provEntries.map(([k, d], i) =>
+      `<tr><td>${i+1}</td><td>${k}</td><td>${formatRupiah(d.penginapan.es1)}</td><td>${formatRupiah(d.penginapan.es2)}</td><td>${formatRupiah(d.penginapan.es3)}</td><td>${formatRupiah(d.penginapan.es4)}</td></tr>`
+    ).join('');
+    document.getElementById('harianBody').innerHTML = provEntries.map(([k, d], i) =>
+      `<tr><td>${i+1}</td><td>${k}</td><td>${formatRupiah(d.uangHarian.luarKota)}</td><td>${formatRupiah(d.uangHarian.dalamKota)}</td><td>${formatRupiah(d.uangHarian.diklat)}</td></tr>`
+    ).join('');
+    document.getElementById('taksiBody').innerHTML = provEntries.filter(([, d]) => d.taksi !== null).map(([k, d], i) =>
+      `<tr><td>${i+1}</td><td>${k}</td><td>Orang/Kali</td><td>${formatRupiah(d.taksi)}</td></tr>`
+    ).join('');
+    ['es3', 'es12', 'menteri'].forEach(kat => {
+      document.getElementById('meeting-' + kat).innerHTML = provEntries.map(([k, d], i) =>
+        `<tr><td>${i+1}</td><td>${k}</td><td>${formatRupiah(d.meeting[kat].halfday)}</td><td>${formatRupiah(d.meeting[kat].fullday)}</td><td>${formatRupiah(d.meeting[kat].fullboard)}</td></tr>`
+      ).join('');
+    });
   }
+  populateTables();
+
+  function createGroupRow(jumlah = 1) {
+    return `<div class="person-row"><span class="person-label">Kelompok:</span><select class="person-jabatan">${jabatanOptions}</select><input type="number" class="person-jumlah" min="1" value="${jumlah}"><span class="person-unit">orang</span><button type="button" onclick="removePerson(this)">✕ Hapus</button></div>`;
+  }
+  function addPerson() { document.getElementById('personsList').insertAdjacentHTML('beforeend', createGroupRow()); updatePersonUI(); }
+  function removePerson(btn) { btn.closest('.person-row').remove(); updatePersonUI(); }
+  function updatePersonUI() {
+    const rows = document.querySelectorAll('.person-row');
+    rows.forEach((row, i) => { row.querySelector('.person-label').textContent = `Kelompok ${i+1}:`; row.querySelector('button').disabled = rows.length <= 1; });
+  }
+  function getGroups() {
+    return Array.from(document.querySelectorAll('.person-row')).map(row => ({
+      jabatan: row.querySelector('.person-jabatan').value,
+      jumlah: Math.max(1, parseInt(row.querySelector('.person-jumlah').value) || 1)
+    }));
+  }
+  document.getElementById('personsList').innerHTML = createGroupRow(1);
+  updatePersonUI();
 
   function updateSubSelector() {
-    const provName = document.getElementById("provinsiTujuan").value;
-    const subGroup = document.getElementById("subSelectorGroup");
-    const subSelect = document.getElementById("subTujuan");
-    const subLabel = document.getElementById("subSelectorLabel");
+    const provName = document.getElementById('provinsiTujuan').value;
+    const subGroup = document.getElementById('subSelectorGroup');
+    const subSelect = document.getElementById('subTujuan');
+    const subLabel = document.getElementById('subSelectorLabel');
     if (subSelectorData[provName]) {
-      const data = subSelectorData[provName];
-      subLabel.textContent = data.label;
-      subSelect.innerHTML = data.options.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
-      subGroup.style.display = "block";
+      subLabel.textContent = subSelectorData[provName].label;
+      subSelect.innerHTML = subSelectorData[provName].options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+      subGroup.style.display = 'block';
     } else {
-      subGroup.style.display = "none";
-      subSelect.innerHTML = "";
+      subGroup.style.display = 'none';
+      subSelect.innerHTML = '';
     }
   }
 
-  function tambahPelaksana(defaultJabatan = "es4", defaultJumlah = 1) {
-    const container = document.getElementById("daftarPelaksana");
-    const row = document.createElement("div");
-    row.className = "pelaksana-row";
-    const optionsHtml = OPSI_JABATAN.map(o => `<option value="${o.value}" ${o.value === defaultJabatan ? "selected" : ""}>${o.label}</option>`).join("");
-    row.innerHTML = `
-      <div class="form-group">
-        <label style="font-size:.78rem;">Tingkat Jabatan</label>
-        <select class="pelaksana-jabatan">${optionsHtml}</select>
-      </div>
-      <div class="form-group">
-        <label style="font-size:.78rem;">Jumlah Orang</label>
-        <input type="number" class="pelaksana-jumlah" min="1" value="${defaultJumlah}">
-      </div>
-      <button type="button" onclick="hapusPelaksana(this)" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;padding:.58rem .75rem;border-radius:8px;cursor:pointer;font-weight:600;">Hapus</button>
-    `;
-    container.appendChild(row);
-    sinkronTombolHapus();
-  }
+  function calculateGroupRows(jabatan, jumlah, jenis, provData, provName, effectiveTiket, effectiveTransport, hari) {
+    const rows = [];
+    const kelasBisnis = (jabatan === 'menteri' || jabatan === 'es1' || jabatan === 'es2');
+    const kelasLabel = kelasBisnis ? 'Bisnis' : 'Ekonomi';
+    const menggunakanPesawat = Boolean(effectiveTiket);
 
-  function hapusPelaksana(btn) {
-    const rows = document.querySelectorAll("#daftarPelaksana .pelaksana-row");
-    if (rows.length <= 1) return;
-    btn.closest(".pelaksana-row").remove();
-    sinkronTombolHapus();
-  }
+    if (menggunakanPesawat) {
+      const harga = kelasBisnis ? effectiveTiket.bisnis : effectiveTiket.ekonomi;
+      rows.push({ komponen: `Tiket Pesawat PP (${kelasLabel}) — JAKARTA → ${effectiveTiket.kota.toUpperCase()}`, satuan: 'PP', besaran: harga, jumlah, subtotal: harga * jumlah });
+      rows.push({ komponen: 'Taksi Bandara Jakarta PP (berangkat + pulang)', satuan: 'Orang/Kali', besaran: TAKSI_JAKARTA, jumlah: 2 * jumlah, subtotal: TAKSI_JAKARTA * 2 * jumlah });
+      if (provData.taksi !== null && provData.taksi !== undefined) {
+        rows.push({ komponen: `Taksi Bandara PP — ${provName}`, satuan: 'Orang/Kali', besaran: provData.taksi, jumlah: 2 * jumlah, subtotal: provData.taksi * 2 * jumlah });
+      }
+    } else {
+      rows.push({ komponen: 'Tiket Pesawat — Tidak ada (perjalanan darat/dalam kota)', satuan: '-', besaran: '-', jumlah: '-', subtotal: 0 });
+      if (effectiveTransport) rows.push({ komponen: effectiveTransport.label, satuan: 'PP', besaran: effectiveTransport.besaran, jumlah, subtotal: effectiveTransport.besaran * jumlah });
+    }
 
-  function sinkronTombolHapus() {
-    const rows = document.querySelectorAll("#daftarPelaksana .pelaksana-row");
-    rows.forEach(r => {
-      const btn = r.querySelector("button");
-      btn.disabled = rows.length === 1;
-      btn.style.opacity = rows.length === 1 ? ".45" : "1";
-    });
-  }
+    const penginapanRate = jabatan === 'menteri' || jabatan === 'es1' ? provData.penginapan.es1 : jabatan === 'es2' ? provData.penginapan.es2 : jabatan === 'es3' ? provData.penginapan.es3 : provData.penginapan.es4;
+    let reprRate = 0, reprLabel = '';
+    if (jabatan === 'menteri') { reprRate = 250000; reprLabel = 'Pejabat Negara/Wamen'; }
+    else if (jabatan === 'es1') { reprRate = 200000; reprLabel = 'Eselon I'; }
+    else if (jabatan === 'es2') { reprRate = 150000; reprLabel = 'Eselon II'; }
 
-  tambahPelaksana("es4", 1);
+    if (jenis === 'biasa' || jenis === 'diklat') {
+      const malam = Math.max(0, hari - 1);
+      rows.push({ komponen: `Penginapan — ${provName}`, satuan: 'OH', besaran: penginapanRate, jumlah: malam * jumlah, subtotal: penginapanRate * malam * jumlah });
+      const uhRate = jenis === 'diklat' ? provData.uangHarian.diklat : provData.uangHarian.luarKota;
+      rows.push({ komponen: `${jenis === 'diklat' ? 'Uang Harian Diklat' : 'Uang Harian Luar Kota'} — ${provName}`, satuan: 'OH', besaran: uhRate, jumlah: hari * jumlah, subtotal: uhRate * hari * jumlah });
+      rows.push(reprRate > 0
+        ? { komponen: `Uang Representasi (${reprLabel})`, satuan: 'OH', besaran: reprRate, jumlah: hari * jumlah, subtotal: reprRate * hari * jumlah }
+        : { komponen: 'Uang Representasi', satuan: '-', besaran: '-', jumlah: '-', subtotal: 'Tidak berhak' }
+      );
+    } else {
+      const meetingKat = jabatan === 'menteri' ? 'menteri' : (jabatan === 'es1' || jabatan === 'es2') ? 'es12' : 'es3';
+      const meetingLabel = jabatan === 'menteri' ? 'Menteri/Wamen' : (jabatan === 'es1' || jabatan === 'es2') ? 'Eselon I/II' : 'Eselon III ke Bawah';
+      if (jenis === 'meeting') {
+        const fbRate = provData.meeting[meetingKat].fullboard;
+        rows.push({ komponen: `Paket Meeting Fullboard (${meetingLabel}) — ${provName}`, satuan: 'OP', besaran: fbRate, jumlah: hari * jumlah, subtotal: fbRate * hari * jumlah });
+        rows.push({ komponen: 'Uang Harian Transport Lokal (fullboard luring)', satuan: 'OH', besaran: 130000, jumlah: hari * jumlah, subtotal: 130000 * hari * jumlah });
+      } else if (jenis === 'meeting-fullday') {
+        const fdRate = provData.meeting[meetingKat].fullday;
+        rows.push({ komponen: `Paket Meeting Fullday (${meetingLabel}) — ${provName}`, satuan: 'OP', besaran: fdRate, jumlah: hari * jumlah, subtotal: fdRate * hari * jumlah });
+      } else {
+        const hdRate = provData.meeting[meetingKat].halfday;
+        rows.push({ komponen: `Paket Meeting Halfday (${meetingLabel}) — ${provName}`, satuan: 'OP', besaran: hdRate, jumlah: hari * jumlah, subtotal: hdRate * hari * jumlah });
+      }
+    }
+    return rows;
+  }
 
   function hitungBiaya() {
-    const jenis = document.getElementById("jenisPerjalanan").value;
-    const provName = document.getElementById("provinsiTujuan").value;
-    let hari = parseInt(document.getElementById("lamaHari").value) || 1;
-    if (hari < 1) hari = 1;
-
-    const hasilDiv = document.getElementById("hasil");
-    const hasilBody = document.getElementById("hasilBody");
-    const infoDiv = document.getElementById("infoPerjalanan");
-    const totalDiv = document.getElementById("hasilTotal");
+    const jenis = document.getElementById('jenisPerjalanan').value;
+    const provName = document.getElementById('provinsiTujuan').value;
+    const hari = Math.max(1, parseInt(document.getElementById('lamaHari').value) || 1);
+    const hasilDiv = document.getElementById('hasil');
+    const hasilBody = document.getElementById('hasilBody');
+    const infoDiv = document.getElementById('infoPerjalanan');
+    const totalDiv = document.getElementById('hasilTotal');
 
     if (!provName || !dataProvinsi[provName]) {
-      hasilDiv.style.display = "block";
+      hasilDiv.style.display = 'block';
       infoDiv.innerHTML = '<div class="alert-error">⚠️ Silakan pilih <strong>Provinsi Tujuan</strong> terlebih dahulu.</div>';
-      hasilBody.innerHTML = "";
-      totalDiv.innerHTML = "";
+      hasilBody.innerHTML = ''; totalDiv.innerHTML = '';
       return;
     }
 
     const provData = dataProvinsi[provName];
+    const groups = getGroups();
     let subVal = null, subOption = null;
     if (subSelectorData[provName]) {
-      subVal = document.getElementById("subTujuan").value;
+      subVal = document.getElementById('subTujuan').value;
       subOption = subSelectorData[provName].options.find(o => o.value === subVal);
     }
-
-    const pelaksanaRows = Array.from(document.querySelectorAll("#daftarPelaksana .pelaksana-row")).map(row => ({
-      jabatan: row.querySelector(".pelaksana-jabatan").value,
-      jumlahOrang: Math.max(1, parseInt(row.querySelector(".pelaksana-jumlah").value) || 1)
-    }));
 
     let effectiveTiket = provData.tiket;
     if (subOption && subOption.tiket) effectiveTiket = { kota: subOption.label, bisnis: subOption.tiket.bisnis, ekonomi: subOption.tiket.ekonomi };
@@ -775,89 +491,64 @@
     let effectiveTransport = null;
     if (subOption && subOption.transport !== undefined) {
       const cost = subOption.isPP ? subOption.transport : subOption.transport * 2;
-      effectiveTransport = { besaran: cost, label: `Transportasi PP — JAKARTA → ${subOption.label.split(" (")[0]}` };
+      const labelText = subOption.isPP
+        ? `Transportasi PP — JAKARTA → ${subOption.label.split(' (')[0]} (pagu maksimal Rp${subOption.transport.toLocaleString('id-ID')})`
+        : `Transportasi PP (One Way × 2) — JAKARTA → ${subOption.label}`;
+      effectiveTransport = { besaran: cost, label: labelText };
     }
 
-    const menggunakanPesawat = effectiveTiket !== null && effectiveTiket !== undefined;
-    const rows = [];
-    let totalOrang = 0, totalBiaya = 0;
-
-    pelaksanaRows.forEach(p => {
-      totalOrang += p.jumlahOrang;
-      const metaJabatan = OPSI_JABATAN.find(o => o.value === p.jabatan) || OPSI_JABATAN[0];
-      const kelasBisnis = (p.jabatan === "menteri" || p.jabatan === "es1" || p.jabatan === "es2");
-
-      if (menggunakanPesawat) {
-        const tiketHarga = kelasBisnis ? effectiveTiket.bisnis : effectiveTiket.ekonomi;
-        totalBiaya += tiketHarga * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: `Tiket Pesawat PP (${kelasBisnis ? "Bisnis" : "Ekonomi"})`, satuan: "PP", besaran: tiketHarga, jumlah: `${p.jumlahOrang} org × 1`, subtotal: tiketHarga * p.jumlahOrang });
-
-        totalBiaya += TAKSI_JAKARTA * 2 * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: "Taksi Bandara Jakarta PP", satuan: "Orang/Kali", besaran: TAKSI_JAKARTA, jumlah: `${p.jumlahOrang} org × 2`, subtotal: TAKSI_JAKARTA * 2 * p.jumlahOrang });
-
-        if (provData.taksi) {
-          totalBiaya += provData.taksi * 2 * p.jumlahOrang;
-          rows.push({ jabatan: metaJabatan.singkat, komponen: `Taksi Bandara PP — ${provName}`, satuan: "Orang/Kali", besaran: provData.taksi, jumlah: `${p.jumlahOrang} org × 2`, subtotal: provData.taksi * 2 * p.jumlahOrang });
-        }
-      } else if (effectiveTransport) {
-        totalBiaya += effectiveTransport.besaran * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: effectiveTransport.label, satuan: "PP", besaran: effectiveTransport.besaran, jumlah: `${p.jumlahOrang} org × 1`, subtotal: effectiveTransport.besaran * p.jumlahOrang });
-      }
-
-      let penginapanRate = provData.penginapan.es4;
-      if (p.jabatan === "menteri" || p.jabatan === "es1") penginapanRate = provData.penginapan.es1;
-      else if (p.jabatan === "es2") penginapanRate = provData.penginapan.es2;
-      else if (p.jabatan === "es3") penginapanRate = provData.penginapan.es3;
-
-      let reprRate = 0;
-      if (p.jabatan === "menteri") reprRate = 250000;
-      else if (p.jabatan === "es1") reprRate = 200000;
-      else if (p.jabatan === "es2") reprRate = 150000;
-
-      if (jenis === "biasa" || jenis === "diklat") {
-        const malam = Math.max(0, hari - 1);
-        totalBiaya += penginapanRate * malam * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: `Penginapan — ${provName}`, satuan: "OH (malam)", besaran: penginapanRate, jumlah: `${p.jumlahOrang} org × ${malam} mlm`, subtotal: penginapanRate * malam * p.jumlahOrang });
-
-        const uhRate = jenis === "diklat" ? provData.uangHarian.diklat : provData.uangHarian.luarKota;
-        totalBiaya += uhRate * hari * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: `${jenis === "diklat" ? "UH Diklat" : "UH Luar Kota"} — ${provName}`, satuan: "OH", besaran: uhRate, jumlah: `${p.jumlahOrang} org × ${hari} hr`, subtotal: uhRate * hari * p.jumlahOrang });
-
-        if (reprRate > 0) {
-          totalBiaya += reprRate * hari * p.jumlahOrang;
-          rows.push({ jabatan: metaJabatan.singkat, komponen: "Uang Representasi", satuan: "OH", besaran: reprRate, jumlah: `${p.jumlahOrang} org × ${hari} hr`, subtotal: reprRate * hari * p.jumlahOrang });
-        }
-      } else {
-        const meetingKat = p.jabatan === "menteri" ? "menteri" : (p.jabatan === "es1" || p.jabatan === "es2") ? "es12" : "es3";
-        const fbRate = provData.meeting[meetingKat].fullboard;
-        totalBiaya += (fbRate + 130000) * hari * p.jumlahOrang;
-        rows.push({ jabatan: metaJabatan.singkat, komponen: `Meeting Fullboard — ${provName}`, satuan: "OP (hari)", besaran: fbRate, jumlah: `${p.jumlahOrang} org × ${hari} hr`, subtotal: fbRate * hari * p.jumlahOrang });
-        rows.push({ jabatan: metaJabatan.singkat, komponen: "UH Transport Lokal", satuan: "OH", besaran: 130000, jumlah: `${p.jumlahOrang} org × ${hari} hr`, subtotal: 130000 * hari * p.jumlahOrang });
-      }
+    let tableHTML = '', grandTotal = 0;
+    groups.forEach((group, idx) => {
+      const groupRows = calculateGroupRows(group.jabatan, group.jumlah, jenis, provData, provName, effectiveTiket, effectiveTransport, hari);
+      let groupTotal = 0;
+      groupRows.forEach((r, i) => {
+        const subDisp = typeof r.subtotal === 'number' ? formatRupiah(r.subtotal) : r.subtotal;
+        const besDisp = typeof r.besaran === 'number' ? formatRupiah(r.besaran) : r.besaran;
+        tableHTML += `<tr class="${i === 0 ? 'person-header' : ''}">
+          <td class="pelaksana-cell">${i === 0 ? `<strong>👥 Kelompok ${idx+1} — ${group.jumlah} orang</strong><br><span class="jabatan-sub">${jabatanShort[group.jabatan]}</span>` : ''}</td>
+          <td>${r.komponen}</td><td>${r.satuan}</td><td>${besDisp}</td><td>${r.jumlah}</td><td>${subDisp}</td>
+        </tr>`;
+        if (typeof r.subtotal === 'number') groupTotal += r.subtotal;
+      });
+      tableHTML += `<tr class="subtotal-row"><td colspan="5" style="text-align:right">Subtotal Kelompok ${idx+1} (${group.jumlah} orang)</td><td>${formatRupiah(groupTotal)}</td></tr>`;
+      grandTotal += groupTotal;
     });
 
-    const ringkasan = pelaksanaRows.map(p => `${p.jumlahOrang}× ${(OPSI_JABATAN.find(o => o.value === p.jabatan) || {}).singkat}`).join(", ");
-    infoDiv.innerHTML = `<strong>📍 Tujuan:</strong> ${provName}${subVal ? " — " + subOption.label.split(" (")[0] : ""}<br><strong>👥 Pelaksana:</strong> ${totalOrang} orang (${ringkasan})<br><strong>📅 Durasi:</strong> ${hari} hari (${Math.max(0, hari - 1)} malam)`;
-    hasilBody.innerHTML = rows.map(r => `<tr><td>${r.jabatan}</td><td>${r.komponen}</td><td>${r.satuan}</td><td>${formatRupiah(r.besaran)}</td><td>${r.jumlah}</td><td>${formatRupiah(r.subtotal)}</td></tr>`).join("");
-    totalDiv.innerHTML = `💰 Total Estimasi Rombongan (${totalOrang} orang): ${formatRupiah(totalBiaya)}`;
-    hasilDiv.style.display = "block";
+    const totalOrang = groups.reduce((s, g) => s + g.jumlah, 0);
+    tableHTML += `<tr class="grand-total-row"><td colspan="5" style="text-align:right">TOTAL KESELURUHAN (${totalOrang} orang)</td><td>${formatRupiah(grandTotal)}</td></tr>`;
+
+    const jenisLabel = document.getElementById('jenisPerjalanan').selectedOptions[0].text;
+    const groupList = groups.map(g => `${g.jumlah}× ${jabatanShort[g.jabatan]}`).join(' · ');
+    const subInfo = subVal ? `<br><strong>🏙️ Kota/Kabupaten Tujuan:</strong> ${subOption.isPP ? subOption.label.split(' (')[0] : subVal}` : '';
+    const infoTransport = effectiveTiket
+      ? `<strong>✈️ Tiket Pesawat:</strong> Jakarta → ${effectiveTiket.kota} (kelas sesuai jabatan)<br><strong>🚕 Taksi Bandara Jakarta:</strong> ${formatRupiah(TAKSI_JAKARTA)} × 2 PP per orang`
+      : effectiveTransport ? `<strong>🚗 Transportasi:</strong> ${effectiveTransport.label} (${formatRupiah(effectiveTransport.besaran)} per orang)` : '';
+    const meetingNote = jenis === 'meeting-fullday'
+      ? '<br><strong>ℹ️ Catatan:</strong> Paket Fullday tidak termasuk penginapan &amp; uang harian (min. 8 jam).'
+      : jenis === 'meeting-halfday' ? '<br><strong>ℹ️ Catatan:</strong> Paket Halfday tidak termasuk penginapan &amp; uang harian (min. 5 jam).'
+      : jenis === 'meeting' ? '<br><strong>ℹ️ Catatan:</strong> Paket Fullboard termasuk penginapan + uang harian transport lokal Rp130.000/hari.' : '';
+
+    infoDiv.innerHTML = `<strong>📍 Provinsi Tujuan:</strong> ${provName}${subInfo}<br><strong>🧭 Jenis Perjalanan:</strong> ${jenisLabel}<br><strong>👥 Total Pelaksana:</strong> ${totalOrang} orang (${groups.length} kelompok jabatan)<br><strong>📋 Rincian:</strong> ${groupList}<br><strong>📅 Lama Perjalanan:</strong> ${hari} hari (${Math.max(0, hari - 1)} malam)<br>${infoTransport}${meetingNote}`;
+    hasilBody.innerHTML = tableHTML;
+    totalDiv.innerHTML = `💰 Total Estimasi Biaya (${totalOrang} orang): ${formatRupiah(grandTotal)}`;
+    hasilDiv.style.display = 'block';
   }
 
-  const navButtons = document.querySelectorAll("#nav button");
-  const sections = document.querySelectorAll("main section");
-  navButtons.forEach(btn => btn.addEventListener("click", () => {
-    navButtons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    sections.forEach(sec => sec.classList.toggle("active", sec.id === btn.dataset.tab));
-    window.scrollTo({top: 0, behavior: "smooth"});
+  const navButtons = document.querySelectorAll('#nav button');
+  const sections = document.querySelectorAll('main section');
+  navButtons.forEach(btn => btn.addEventListener('click', () => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    sections.forEach(sec => sec.classList.toggle('active', sec.id === btn.dataset.tab));
+    window.scrollTo({top: 0, behavior: 'smooth'});
   }));
 
-  const selBtns = document.querySelectorAll("#jabatanSelector .sel-btn");
-  const panels = document.querySelectorAll(".meeting-panel");
-  selBtns.forEach(btn => btn.addEventListener("click", () => {
-    selBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + btn.dataset.jabatan));
+  const selBtns = document.querySelectorAll('#jabatanSelector .sel-btn');
+  const panels = document.querySelectorAll('.meeting-panel');
+  selBtns.forEach(btn => btn.addEventListener('click', () => {
+    selBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + btn.dataset.jabatan));
   }));
 </script>
 </body>
